@@ -1,0 +1,175 @@
+//Names: Jenna Wolf, Kaitlynn Hoffenberger
+//Assignment: Midterm Project (Student Grade Tracker)
+//Instructor: Andrew Schulz
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in); //creates the input variable
+        int choice = -1;    //holds the choice data
+        double grade = -1;  //hold the grade data
+        Map<String, ArrayList<Double>> AssignmentGrades = new HashMap<>();  //holds students names nad grades
+
+        System.out.println("Welcome to the student grade tacker!"); //gives a simple message to the user
+        do {
+            //prints a menu to the user every time the loop repeats
+            System.out.println("Please make your choice:");
+            System.out.println("1.Add Student");
+            System.out.println("2.Remove Student");
+            System.out.println("3.Add Grade for Student");
+            System.out.println("4.Update and Existing Grade for Student");
+            System.out.println("5.View Students Grades");
+            System.out.println("6.Exit");
+            System.out.print("Choice: ");
+
+            //takes in a input from the user. Repeats until a proper input is made
+            while (!input.hasNextInt() || (choice = input.nextInt()) < 1 || choice > 6) {
+                System.out.println("Error: Invalid input. Please input a number between 1 and 6!");
+                input.nextLine();
+                System.out.print("Choice: ");
+            }
+            input.nextLine();
+
+            //makes sure that a student exists if options 2-5 are chosen (since students are needed)
+            if(choice > 1 && choice < 6 && AssignmentGrades.isEmpty()) {
+                System.out.println("Error: No students in system. Please add a student first Before choosing this option!");
+                continue;
+            }
+
+
+            if(choice == 1) {
+                //takes in a string from the user and adds it to the AssignmentGrades map.
+                //gives a confirmation message afterwards
+                System.out.print("Enter New Students Name: ");
+                String name = input.nextLine();
+                AssignmentGrades.put(name, new ArrayList<>());
+                System.out.println(name + " has been added \n");
+            }
+
+            else if(choice == 2) {
+                ///takes in a string from the user
+                System.out.print("Enter Students Name: ");
+                String name = input.nextLine();
+
+                //checks to see if string is part of the AssignmentGrades key set. If it is,
+                //removes the name from the map. If not, outputs an error message
+                if(AssignmentGrades.containsKey(name)) {
+                    AssignmentGrades.remove(name);
+                    System.out.println(name + " has been removed \n");
+                }
+                else {
+                    System.out.println("Error: no student with that name has been found. Please try again. \n");
+                }
+            }
+            else if(choice == 3) {
+                //takes in a string from the user. Makes sure that the name is part of the map
+                //variable. Keeps taking in strings until user enters a proper name.
+                System.out.print("Enter Students Name: ");
+                String name = input.nextLine();
+                while(!AssignmentGrades.containsKey(name)) {
+                    System.out.println("Error: no student with that name has been found. Please try again.");
+                    System.out.print("Enter Students Name: ");
+                    name = input.nextLine();
+                }
+
+                //takes in a grade from the user. Makes sure that the grade is a numerical value
+                //between 0 and 100. Keeps taking in numbers until user enters a proper grade.
+                System.out.print("Enter new grade: ");
+                while (!input.hasNextDouble() || (grade = input.nextDouble()) < 0 || grade > 100) {
+                    System.out.println("Error: Invalid input. Please input a grade between 0 and 100!");
+                    input.nextLine();
+                    System.out.print("Choice: ");
+                }
+                input.nextLine();
+
+                //Gets the arraylist that matches the inputted name, adds the new grade,
+                //then sets the key name to the new arraylist in the AssignmentGrades map.
+                //gives a confirmation message afterwards.
+                ArrayList<Double> tempList = AssignmentGrades.get(name);
+                tempList.add(grade);
+                AssignmentGrades.put(name, tempList);
+                System.out.println("New Grade of " + grade + " has been added! \n");
+            }
+            else if(choice == 4) {
+                //takes in a string from the user. Makes sure that the name is part of the map
+                //variable. Keeps taking in strings until user enters a proper name.
+                System.out.print("Enter Students Name: ");
+                String name = input.nextLine();
+                while(!AssignmentGrades.containsKey(name)) {
+                    System.out.println("Error: no student with that name has been found. Please try again.");
+                    System.out.print("Enter Students Name: ");
+                    name = input.nextLine();
+                }
+
+                //Gets the arraylist that matches the inputted name.
+                //displays all grades for the student entered.
+                ArrayList<Double> tempList = AssignmentGrades.get(name);
+                System.out.println("Current grades for " + name + ":");
+                for(double num :  tempList) {
+                    System.out.print(num + ", ");
+                }
+
+                //takes in a grade from the user. Makes sure the grade is a numerical value
+                //that is part of the arraylist. Keeps taking in numbers until user enters
+                //a proper grade
+                System.out.print("\nEnter the grade you wish to change: ");
+                while(!input.hasNextDouble() || !tempList.contains(grade = input.nextDouble())) {
+                    System.out.println("Error: That is not a grade on the list. Please try again.");
+                    System.out.print("Enter the grade you wish to change: ");
+                    input.nextLine();
+                }
+
+                //removes the grade selected from the arraylist
+                tempList.remove(grade);
+
+                //takes in a grade from the user. Makes sure that the grade is a numerical value
+                //between 0 and 100. Keeps taking in numbers until user enters a proper grade.
+                System.out.print("\nEnter new grade: ");
+                while (!input.hasNextDouble() || (grade = input.nextDouble()) < 0 || grade > 100) {
+                    System.out.println("Error: Invalid input. Please input a grade between 0 and 100!");
+                    input.nextLine();
+                    System.out.print("Choice: ");
+                }
+                input.nextLine();
+
+                //adds the new grade then sets the key name to the new arraylist in the
+                // AssignmentGrades map. gives a confirmation messsage afterwards.
+                tempList.add(grade);
+                AssignmentGrades.put(name, tempList);
+                System.out.println("Grade has changed to " + grade + "\n");
+            }
+            else if(choice == 5) {
+                //takes in a string from the user. Makes sure that the name is part of the map
+                //variable. Keeps taking in strings until user enters a proper name.
+                System.out.print("Enter Students Name: ");
+                String name = input.nextLine();
+                while(!AssignmentGrades.containsKey(name)) {
+                    System.out.println("Error: no student with that name has been found. Please try again.");
+                    System.out.print("Enter Students Name: ");
+                    name = input.nextLine();
+                }
+
+                //Gets the arraylist that matches the inputted name.
+                //creates the total variable.
+                ArrayList<Double> tempList = AssignmentGrades.get(name);
+                double total = 0;
+
+                //outputs all grades for the named student.
+                //adds each grade to the total variable.
+                System.out.print("Assignment grades: ");
+                for(Double num : tempList) {
+                    System.out.print(num + ", ");
+                    total += num;
+                }
+
+                //finds the mean by dividing total by the arraylist size. Then outputs the mean.
+                total = total / tempList.size();
+                System.out.println("\n Average grade: " + String.format("%.2f", total) + "\n");
+            }
+        }while(choice != 6);    //loops until 6 is entered.
+
+        //gives a goodbye message to the user.
+        System.out.println("Thank you for using the student grade tracker. Have a good day!");
+    }
+}
