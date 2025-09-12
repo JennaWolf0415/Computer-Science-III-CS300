@@ -1,0 +1,21 @@
+our task for this week's assignment is to traverse a binary tree, breadth first, and print the elements.
+
+There are 4 common methods of binary tree traversal: inorder, preorder, postorder, and breadth first. During class, we partially implemented a binary search tree with functionality for inserting values and traversing using 3/4 methods above (inorder, preorder, and postorder).
+
+Your job is to download (or copy) the Java code below and add, to the BinarySearchTree class, functionality for breadth first traversal that prints the corresponding elements.
+
+Binary Search Tree Implementation.javaDownload Binary Search Tree Implementation.java
+
+If you'll remember, printing binary tree elements in a breadth first method loops and prints each row of the tree before moving to the next rows.*Hint: A common solution to this traversal method is to use a queue.
+
+Upload a .java file for your submission
+Example:
+
+Given the binary tree below, a breadth first traversal would print elements in this order: 15, 5, 19, 3, 6, 16, 26, 1, 4.
+
+image.png
+
+ 
+
+ 
+
