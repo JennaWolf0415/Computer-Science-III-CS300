@@ -1,0 +1,38 @@
+For your midterm project, you will choose and attempt one of the projects below.
+
+Each of the projects is best implemented using one of the data structures we have covered thus far (stack, queue, set, map). You should choose which project you think is most fun to implement, and then decide which data structure is most appropriate for handling the task.
+
+Turn-Based Console Battle GameDownload Turn-Based Console Battle Game
+
+Student Grade TrackerDownload Student Grade Tracker
+
+Time Traveler's MemoryDownload Time Traveler's Memory
+
+Tree Climbing ChallengeDownload Tree Climbing Challenge
+
+You may work solo, or in groups with up to 3 members. If you are working in a group, only one person has to submit, but please be sure to write the other group member's names in the text entry.
+
+Leave meaningful comments and submit your project as a .java file.
+
+
+Project I Chose (Student Grade Tracker):
+Student Grade Tracker
+Concept:
+● A system that allows users to manage and track students’ grades.
+● The program will store student names and their corresponding list of assignment grades.
+● Every assignment has equal weight, making overall grade calculation straightforward.
+● There are useful functions that make adding/removing grades and students very easy.
+Implementation Details:
+1. Use a stack, queue, set, or map to associate each student’s name with a list of
+assignment grades.
+2. Each student has a list of numeric grades (ex. Alice - [95, 88, 92])
+3. The user can:
+○ Add a student (if not already in the system).
+○ Remove a student.
+○ Add an assignment grade for a student.
+○ Update an existing grade.
+○ Calculate and display the student’s average grade.
+4. Prompt the user with easy to follow instructions.
+See next page for example project output
+Example Project Output:
+*I used OneCompiler for the following, so the input can be difficult to follow
