@@ -1,0 +1,19 @@
+For your final project, you will add functionality to your midterm program.
+
+You can work in the same groups as you did for your midterm, or you can choose to continue solo. If you work on it solo, use the same code you worked on for the midterm.
+
+The midterm project required you to use either a set, map, stack, or queue. We have covered more content than these 4 structures now.
+
+For your final project, you must integrate either a binary search tree, or a sorting algorithm into your midterm project. You may do this in any way you wish, but it must be used meaningfully and have an impact on the core functionality of your game/grade tracker. Furthermore, you must write your own class/function for the search tree or sorting algorithm. I do not want to see you import a Java package called import java.sortingAlgorithms and call myDataStructure.MergeSort() where MergeSort() was not implemented from scratch. I want to know that you understand how a binary search tree/sorting algorithm works behind the scenes. If you choose to use a sorting algorithm, you can use any algorithm that sorts successfully.
+
+Here are a few example additions that would be sufficient:
+
+Battle game might implement a sorting algorithm to sort a player/enemy's items (alphabetically, cost, damage, etc.).
+Student grade tracker might implement a BST to store student names and average grades, this would keep track of, in order, grades of students.
+Time traveling game could use a sorting algorithm to sort the list of visited years.
+Tree climbing game could implement a BST to store all branches encountered. An in-order traversal would give an overview of all branches the player ever attempted.
+Also, feel free to change the core gameplay/functionality of your midterm project. It might feel difficult to implement a BST or sorting algorithm within the small scope of your midterm project. If this is the case, expand your scope so that you can reasonably implement one of them.
+
+Good luck!
+
+
