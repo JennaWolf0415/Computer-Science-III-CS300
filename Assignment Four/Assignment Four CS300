@@ -1,0 +1,109 @@
+//name: Jenna Wolf
+//class: CS 300
+//Assignment: 4, Breadth First Search
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        BinarySearchTree bst = new BinarySearchTree();
+        bst.Insert(15);
+        bst.Insert(5);
+        bst.Insert(6);
+        bst.Insert(3);
+        bst.Insert(1);
+        bst.Insert(4);
+        bst.Insert(19);
+        bst.Insert(26);
+        bst.Insert(16);
+
+        bst.Inorder();
+        System.out.println();
+        bst.Preorder();
+        System.out.println();
+        bst.Postorder();
+        System.out.println();
+        bst.BFS();
+    }
+}
+
+class BinarySearchTree {
+    class Node{
+        int value;
+        Node left, right;
+        public Node(int _value){
+            value = _value;
+            left = right = null;
+        }
+    }
+    Node root;
+    public BinarySearchTree(){
+        root = null;
+    }
+    public void Insert(int value){
+        root = InsertHelper(root, value);
+    }
+    public Node InsertHelper(Node current, int value){
+        if (current == null){
+            current = new Node(value);
+            return current;
+        }
+        if (value < current.value){
+            current.left = InsertHelper(current.left, value);
+        }
+        else if (value > current.value){
+            current.right = InsertHelper(current.right, value);
+        }
+        return current;
+    }
+    public void Inorder(){
+        InorderHelper(root);
+    }
+    public void InorderHelper(Node current){
+        if (current != null){
+            InorderHelper(current.left);
+            System.out.println(current.value);
+            InorderHelper(current.right);
+        }
+    }
+    public void Preorder(){
+        PreorderHelper(root);
+    }
+    public void PreorderHelper(Node current){
+        if (current != null){
+            System.out.println(current.value);
+            PreorderHelper(current.left);
+            PreorderHelper(current.right);
+        }
+    }
+    public void Postorder(){
+        PostorderHelper(root);
+    }
+    public void PostorderHelper(Node current){
+        if (current != null){
+            PostorderHelper(current.left);
+            PostorderHelper(current.right);
+            System.out.println(current.value);
+        }
+    }
+
+    public void BFS(){
+        Queue<Node> numbers = new LinkedList<>();   //creates a queue
+        numbers.add(root);  //adds the root
+
+        //loops until all nodes have gone through the queue
+        while(!numbers.isEmpty()) {
+
+            //removes and outputs the first node in the queue
+            Node num = numbers.poll();
+            System.out.println(num.value);
+
+            //if left has a node, adds it to the queue
+            if(num.left != null)
+                numbers.add(num.left);
+
+            //if right has a node, adds it to the queue
+            if(num.right != null)
+                numbers.add(num.right);
+        }
+    }
+}
