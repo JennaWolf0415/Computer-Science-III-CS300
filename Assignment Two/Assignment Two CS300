@@ -1,0 +1,51 @@
+//Assignment 2 uses a map to convert an integer into roman numerals
+//By: Jenna Wolf
+//Date: 02/12/2025
+import java.util.*;
+
+public class Assignment2 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in); //creates the input object
+
+        //creates the map object and adds all roman conversions to it
+        Map<Integer, String> romanNum = new LinkedHashMap<>();
+        romanNum.put(1000, "M");
+        romanNum.put(900, "CM");
+        romanNum.put(500, "D");
+        romanNum.put(400, "CD");
+        romanNum.put(100, "C");
+        romanNum.put(90, "XC");
+        romanNum.put(50, "L");
+        romanNum.put(40, "CL");
+        romanNum.put(10, "X");
+        romanNum.put(9, "IX");
+        romanNum.put(5, "V");
+        romanNum.put(4, "IV");
+        romanNum.put(1, "I");
+
+        //takes in an integer from the user. Makes sure it is between 1 and 3999
+        System.out.print("Please enter an integer between 1 and 3999: ");
+        int num = input.nextInt();
+        while(num > 3999 || num < 1) {
+            System.out.print("Invalid number! Please enter an integer between 1 and 3999: ");
+            num = input.nextInt();
+        }
+
+        //creates the stringbuilder and creates a set of keys from map
+        StringBuilder romans = new StringBuilder();
+        Set<Integer> numbers = romanNum.keySet();
+
+        //goes through each key in the map, seeing if num is greater than it.
+        //if it is, appends the value from the map then subtracts the key
+        //from the number.
+        for(int i : numbers) {
+            while(num >= i) {
+                romans.append(romanNum.get(i));
+                num -= i;
+            }
+        }
+
+        //outputs the roman numeral
+        System.out.print(romans.toString());
+    }
+}
