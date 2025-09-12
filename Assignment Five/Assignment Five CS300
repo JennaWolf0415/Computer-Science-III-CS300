@@ -1,0 +1,64 @@
+//Assignment 5 turns our linear probing hashtable code into code that uses separate chaining
+//By: Jenna Wolf
+//Date: 04/18/2025
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        //creates a hash table of size 5 and tests values in it
+        MyHashTable hashTable = new MyHashTable(5);
+        hashTable.Insert(8);
+        hashTable.Insert(5);
+        hashTable.Insert(7);
+        hashTable.Insert(10);
+        hashTable.Insert(7);
+        hashTable.Search(5);
+        hashTable.Search(10);
+    }
+}
+class MyHashTable{
+    private ArrayList<Integer>[] table; //holds the table data
+    private int size;   //holds the size data
+
+    //creates a hashtable with the size parameter
+    public MyHashTable(int _size){
+        size = _size;
+        table = new ArrayList[_size];
+    }
+    private int Hash(int key){
+        return key % size;  //returns the hash placement of the key
+    }
+    public void Insert(int key){
+        int index = Hash(key);  //finds the index for the key
+
+        //if the current index is null, creates a new arraylist for the index with the key
+        if (table[index] == null){
+            table[index] = new ArrayList<>();
+            table[index].add(key);
+        }
+        else {  //else, adds the key to the arraylist at the current index
+            if(!table[index].contains(key))
+                table[index].add(key);
+            else {  //if key is already there, just lets the user know
+                System.out.println(key + " was already inserted at position " + index);
+                return;
+            }
+        }
+        //gives the user a message about the key
+        System.out.println(key + " inserted at position " + index);
+    }
+    public boolean Search(int key){
+        int index = Hash(key);  //finds the index for the key
+
+        //if the index contains the key, gives a success message
+        if (table[index] != null){
+            if (table[index].contains(key)){
+                System.out.println("Found " + key + " at position " + index);
+                return true;
+            }
+        }
+        //if the index is null or it doesn't hold the key, gives a fail message
+        System.out.println(key + " is not in the HashTable");
+        return false;
+    }
+}
