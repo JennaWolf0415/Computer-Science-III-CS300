@@ -1,0 +1,10 @@
+Your task for this week's assignment is to modify the code below (a linear probing hashtable) to implement the separate chaining method instead.
+
+Separate chaining is one of the solutions we've discussed to handle collisions within a data structure that uses hashing. Separate chaining creates a new ArrayList (or other collection structure) when an element is hashed to a certain index. For example:
+
+When an element is hashed at an index that is empty, a new ArrayList is created at that index. This ArrayList is where the element will be added.
+If the index was not empty, then there is already an ArrayList there, and all we have to do is add the element to this existing ArrayList.
+Ultimately, the code for search and insert will look similar to what is already implemented in the linear probing example. However, instead of an integer[] you should use an ArrayList<Integer>[]. This will allow you to store ArrayLists of integers within this ArrayList.
+
+Code to modify: HashTable.javaDownload HashTable.java
+
