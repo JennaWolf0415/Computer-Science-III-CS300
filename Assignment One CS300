@@ -1,0 +1,82 @@
+//The assignment for week 2 is to implement a Stack in Java using an ArrayList or LinkedList.
+//By: Jenna Wolf
+//Date: 01/22/2025
+
+import java.util.*;
+
+public class AssignmentOne {
+    public static void main(String[] args) {
+        ArrStack myStack = new ArrStack();  //creates a new ArrStack object
+
+        //tests the push, peek, pop, and isEmpty functions
+        myStack.push('a');
+        System.out.println(myStack.peek());
+        System.out.println(myStack.isEmpty());
+        System.out.println(myStack.pop());
+        System.out.println(myStack.isEmpty());
+
+        //pushes more values into the "stack"
+        myStack.push(3);
+        myStack.push(76.8);
+        myStack.push("Hello");
+        myStack.push(false);
+
+        //finds the size of the stack then prints it
+        System.out.println(myStack.Size());
+        myStack.printStack();
+
+    }
+
+}
+class ArrStack {
+    private ArrayList<Object> stack = new ArrayList<>();    //create sthe stack variable
+
+    //constructor to make the "stack"
+    public ArrStack() {
+        stack = new ArrayList<>();
+    }
+
+    //adds the variable sent over to the top of the stack
+    public void push(Object val) {
+        stack.add(val);
+    }
+
+    //removes and sends back the variable on the top of the stack. makes sure stack isn't empty.
+    public Object pop() {
+        if (stack.isEmpty()) {
+            System.out.println("The stack is currently empty, cannot pop element");
+            return null;
+        }
+        return stack.remove(stack.size() - 1);
+    }
+
+    //sends back the variable on the top of the stack (without removing it). makes sure stack isn't empty
+    public Object peek() {
+        if (stack.isEmpty()) {
+            System.out.println("The stack is currently empty, cannot peek element");
+            return null;
+        }
+        return stack.get(stack.size() - 1);
+    }
+
+    //returns weather or not the stack is empty
+    public boolean isEmpty() {
+        return stack.isEmpty();
+    }
+
+    //returns the size (number of items) in the stack
+    public int Size() {
+        return stack.size();
+    }
+
+    //prints out all items in the stack (from bottom to top). makes sure stack isn't empty
+    public void printStack() {
+        if (stack.isEmpty()) {
+            System.out.println("The stack is currently empty, cannot print elements");
+            return;
+        }
+        for (int i = 0; i < stack.size(); i++) {
+            System.out.println(stack.get(i));
+        }
+    }
+}
