@@ -1,0 +1,24 @@
+The assignment for week 2 is to implement a Stack in Java using an ArrayList or LinkedList.
+
+We have seen in class how to create a stack based on a fixed-size array. Using the methods below, (discarding those that are unneeded when using an ArrayList or LinkedList), create a stack with similar functionality to the one built with an array.
+
+Required Methods:
+
+A constructor
+Push()
+Adds an element.
+Pop()
+Removes an element.
+Peek()
+Views the top-most element.
+IsEmpty()
+Checks if the stack is empty.
+Size()
+Returns the current size of the stack.
+PrintStack()
+Prints all elements in the stack.
+Furthermore, test out your stack by calling its functions in Main.
+
+For reference, the Stacks Example.java file on Canvas Week 2, implements a stack using an array. Put simply, adjust this to use an ArrayList or LinkedList. If you are confused how to use an ArrayList or LinkedList, ChatGPT and Google can easily provide the functions associated with these lists.
+
+For the submission, submit your Java source file (.java file).
