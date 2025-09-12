@@ -1,0 +1,28 @@
+The assignment for week 5 is to use a map to create a Roman Numeral Converter.
+
+In this application, you are given an integer input from the user and must convert it to roman numerals. You can assume that the input will be less than or equal to 3999 (since 4000 and above is written differently). Below is a link to a helpful resource regarding roman numerals if you are unaware:
+
+Roman Numerals.
+
+As a hint, I mapped 13 total key-value pairs in order to solve this problem, seen below.
+
+image.png
+
+The largest single numeral you should use is M which is equivalent to 1000. For example, 3552 = MMMDLII
+
+Here are some useful map functions:
+
+map.keySet() - returns all of the keys in the map
+map.values() - returns all of the values in the map
+map.put(key, value) - adds a key/value pair to the map
+map.get(key) - returns the value associated with a key
+Important question to ask yourself before starting: which map will make this problem the easiest to solve?
+
+ A sample output is shown below:
+
+image.png
+
+ 
+
+ 
+
